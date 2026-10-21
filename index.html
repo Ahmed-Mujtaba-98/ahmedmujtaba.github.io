@@ -381,9 +381,6 @@
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a class="nav-logo" href="#">AM</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#updates">Updates</a></li>
@@ -396,6 +393,23 @@
         <li><a href="#awards">Awards</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-actions">
+        <div class="lang-switch" id="langSwitch">
+          <button type="button" class="lang-btn" id="langBtn" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            <span id="langCurrent">EN</span>
+            <svg class="lang-caret" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Change language" hidden>
+            <li role="option" data-lang="en" lang="en" aria-selected="true" tabindex="0">English</li>
+            <li role="option" data-lang="de" lang="de" aria-selected="false" tabindex="0">Deutsch</li>
+            <li role="option" data-lang="ko" lang="ko" aria-selected="false" tabindex="0">한국어</li>
+          </ul>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -414,6 +428,10 @@
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
               Email
             </a>
+            <button type="button" class="btn btn-ghost" id="cvBtn" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download CV
+            </button>
             <a href="https://github.com/Ahmed-Mujtaba-98/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
               GitHub
@@ -1219,5 +1237,34 @@
   </div>
 
   <script src="script.js" defer></script>
+  <!-- CV download: language picker + progress meter -->
+  <div class="pdf-notice-overlay" id="cvOverlay" hidden>
+    <div class="pdf-notice-box cv-box" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
+      <h3 id="cvTitle">Download CV</h3>
+      <div id="cvStepLang">
+        <p>Choose the language of your CV.</p>
+        <div class="cv-lang-options">
+          <button type="button" class="cv-lang-opt" data-cv-lang="en" lang="en">English</button>
+          <button type="button" class="cv-lang-opt" data-cv-lang="de" lang="de">Deutsch</button>
+          <button type="button" class="cv-lang-opt" data-cv-lang="ko" lang="ko">한국어</button>
+        </div>
+      </div>
+      <div id="cvStepProgress" hidden>
+        <div class="cv-status-row">
+          <span id="cvStatus" aria-live="polite"></span>
+          <span id="cvPercent">0%</span>
+        </div>
+        <div class="cv-progress" id="cvProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="cvStatus">
+          <div class="cv-progress-bar" id="cvBar"></div>
+        </div>
+      </div>
+      <div class="pdf-notice-actions">
+        <button type="button" class="btn btn-outline" id="cvClose">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="cv.js" defer></script>
 </body>
 </html>
